@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Edit Employee{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Edit Employee</h1>
+    <a href="{{ url_for('index') }}" class="btn btn-outline">← Back to List</a>
+</div>
+
+<form method="post" class="employee-form">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" value="{{ employee['name'] }}" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" value="{{ employee['email'] }}" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" value="{{ employee['phone'] or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="department">Department *</label>
+            <input type="text" id="department" name="department" value="{{ employee['department'] }}" required>
+        </div>
+        <div class="form-group">
+            <label for="position">Position *</label>
+            <input type="text" id="position" name="position" value="{{ employee['position'] }}" required>
+        </div>
+        <div class="form-group">
+            <label for="salary">Monthly Salary (₹) *</label>
+            <input type="number" id="salary" name="salary" step="0.01" min="0" value="{{ employee['salary'] }}" required>
+        </div>
+        <div class="form-group">
+            <label for="date_joined">Date Joined *</label>
+            <input type="date" id="date_joined" name="date_joined" value="{{ employee['date_joined'] }}" required>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Update Employee</button>
+        <a href="{{ url_for('index') }}" class="btn btn-outline">Cancel</a>
+    </div>
+</form>
+{% endblock %}
